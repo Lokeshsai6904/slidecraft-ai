@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{deck.title}}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#191c20;font:32px/1.35 Arial,sans-serif}
+main{position:absolute;top:50%;left:50%;width:1280px;height:720px;transform:translate(-50%,-50%) scale(var(--scale,1));background:#f7f6ef;color:#23382f}
+section{height:100%;padding:52px 76px;border-top:16px solid currentColor;overflow-wrap:anywhere;animation:arrive .22s ease-out}
+h1{font-size:58px;line-height:1.05;margin:0 0 20px}.title h1{font-size:66px}.statement{font-family:Georgia,serif}
+p,ul{margin:12px 0}li{margin:4px 0}.blue{background:#122f60;color:white}.editorial{background:#ffe8d1;color:#53291d;font-family:Georgia,serif}.swiss{background:#fff;color:#151515}.swiss section{border-color:#ef3825}
+nav{position:absolute;bottom:10px;right:20px;display:flex;align-items:center;gap:12px;font:18px Arial}button{font:inherit;padding:8px;cursor:pointer}
+@keyframes arrive{from{opacity:.4;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){section{animation:none}}
+@page{size:1280px 720px;margin:0}@media print{body{background:white}main{position:static;transform:none;height:auto}section,section[hidden]{display:block;height:720px;break-after:page;animation:none;print-color-adjust:exact}nav{display:none}}
+</style><main class="{{classes[deck.theme]}}">{% for s in deck.slides %}<section class="{{s.layout}}" {% if not loop.first %}hidden{% endif %}><h1>{{s.title}}</h1><p>{{s.content}}</p><ul>{% for bullet in s.bullets %}<li>{{bullet}}</li>{% endfor %}</ul></section>{% endfor %}
+<nav aria-label="Slide controls"><button id="prev" aria-label="Previous slide">←</button><span aria-live="polite" id="progress"></span><button id="next" aria-label="Next slide">→</button><button id="full">Full screen</button></nav></main>
+<script>
+const slides = [...document.querySelectorAll('section')];
+let index = 0;
+function show(i) {
+  index = Math.max(0, Math.min(slides.length - 1, i));
+  slides.forEach((s,n) => s.hidden = n !== index);
+  progress.textContent = (index+1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length-1;
+  document.dispatchEvent(new CustomEvent('slidechange', {detail:index}));
+}
+function resize(){document.documentElement.style.setProperty('--scale', Math.min(innerWidth/1280,innerHeight/720));}
+prev.onclick = () => show(index-1);
+next.onclick = () => show(index+1);
+full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+full.hidden = !document.fullscreenEnabled;
+onkeydown = e => {if(e.key==='ArrowRight') show(index+1); if(e.key==='ArrowLeft') show(index-1);};
+onresize = resize; resize(); show({{index}});
+</script></html>

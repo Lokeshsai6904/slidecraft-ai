@@ -1,3 +1,55 @@
+# SlideCraft AI
+
+SlideCraft AI turns a brief into an editable presentation using Flask, HTML, CSS, vanilla JavaScript, JSON, and browser LocalStorage. The original Frontend Slides skill and its installation guide follow below.
+
+## Run the studio locally
+
+From the repository root on macOS or Linux with Python 3.10+:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r app/requirements.txt
+.venv/bin/python app/app.py
+```
+
+Open [the studio](http://127.0.0.1:5050). Enter a topic such as “Campus garden proposal”, select five slides and Modern Editorial, then generate. Demo mode uses predefined garden slides in the requested quantity. The topic names the deck. Audience, tone and instructions guide live AI generation.
+
+For AI mode, set `OPENAI_API_KEY` in the server environment before starting Flask. Optionally set `OPENAI_MODEL` to a Chat Completions model supporting JSON object output. To use a local configuration file, copy `app/.env.example` to `app/.env`, edit it locally, then run:
+
+```sh
+set -a
+. ./app/.env
+set +a
+.venv/bin/python app/app.py
+```
+
+AI generation sends the brief to OpenAI and may incur charges. Demo generation runs locally.
+
+## Using the editor
+
+Edit titles, paragraphs, bullets and speaker notes, switch themes, duplicate slides or move them earlier and later. Use **Save to library** after editing. Open, rename or remove saved decks from the library. Click inside the viewer for arrow-key navigation or use its full-screen control. Download HTML for offline playback, print for PDF, or download JSON to back up and import an editable deck including notes.
+
+```mermaid
+flowchart LR
+  Form[Browser brief] --> Flask[Flask validation]
+  Flask --> Demo[Predefined examples]
+  Flask --> AI[Server-side AI provider]
+  AI --> Validation[Slide validation]
+  Demo --> Editor[Browser editor]
+  Validation --> Editor
+  Editor <--> Library[LocalStorage]
+  Editor --> Renderer[Flask HTML template]
+  Renderer --> Viewer[Preview / offline HTML / print]
+```
+
+## Verification and limitations
+
+Run `.venv/bin/python -m unittest discover -s app/tests -v` from the repository root. Provider tests use simulated responses. For a browser check, generate a deck, edit and reorder slides, save, reload, reopen, and compare an imported JSON copy with the original. Open downloaded HTML offline, navigate with the keyboard and inspect print preview for one page per slide. Capture real screenshots of the dashboard, edited deck, and print preview using your operating system's screenshot shortcut.
+
+The editor requires the local server. Saved decks belong to the current browser and origin. Clearing site data removes the library. The studio supports 1–10 text slides. Dense text may need shortening. Review AI-generated facts before presenting. Future improvements include image support and individual slide regeneration.
+
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for implementation scope and attribution.
+
 # Frontend Slides
 
 A coding-agent skill for creating stunning HTML presentations — from scratch or by converting PowerPoint files. It is packaged as a Claude Code plugin, and the core `SKILL.md` can also be read by other coding agents with filesystem and shell access.

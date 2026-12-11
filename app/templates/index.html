@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SlideCraft AI · Studio</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/static/studio.css"><script defer src="/static/studio.js"></script></head><body>
+<header><strong>◩　SlideCraft AI</strong><button id="appearance">Light / dark</button></header>
+<main><aside><h2>Your library</h2><button id="importButton">Import JSON</button><input id="file" type="file" accept=".json" hidden><div id="history"></div></aside>
+<article><h1>Presentation studio</h1><form id="brief"><h2>Create a presentation</h2>
+<label>Presentation topic<input required maxlength="100" name="topic" placeholder="What will you present?"></label>
+<label>Additional instructions<textarea maxlength="1500" name="instructions" placeholder="Key points or context"></textarea></label>
+<div class="grid"><label>Audience<input name="audience" required maxlength="100" value="Students"></label>
+<label>Slides<input name="count" type="number" min="1" max="10" value="5" required></label>
+<label>Tone<select name="tone"><option>Professional</option><option>Conversational</option><option>Academic</option></select></label>
+<label>Content source<select name="mode"><option value="demo">Demo · predefined example</option><option value="ai" {% if not ai %}disabled{% endif %}>AI provider</option></select></label></div>
+<fieldset><legend>Design template</legend>{% for theme in themes %}<label class="sample t{{loop.index}}"><input name="theme" type="radio" value="{{theme}}" {% if loop.first %}checked{% endif %}><b>Aa</b>{{theme}}</label>{% endfor %}</fieldset>
+<button class="primary">Generate presentation</button></form><p id="status" role="status"></p>
+<section id="workspace" hidden><h2 id="name"></h2><div id="preview"></div><div id="navigation"></div><div id="editor"></div><div id="actions"></div></section></article></main></body></html>
